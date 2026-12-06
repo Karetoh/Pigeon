@@ -1,0 +1,2107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Deadline Pigeon · 2026–27</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=Gaegu:wght@400;700&family=Space+Mono:wght@400;700&display=swap">
+<style>
+:root{
+  /* Panicked Pigeon Palette */
+  --bg: #FBF4F7;           /* soft blush paper */
+  --paper: #FFFBFD;        /* poster sheet */
+  --paper-tint: #F4EBF2;   /* lavender-blush surface */
+  --paper-deep: #EBDCE8;
+  --ink: #3E435B;          /* pigeon slate-navy */
+  --ink-soft: #6C7089;
+  --lav: #B48EC7;          /* pigeon wing lavender */
+  --lav-soft: rgba(180, 142, 199, 0.22);
+  --lav-deep: #8A5FA3;
+  --slate: #585F7D;        /* pigeon neck/tail */
+  --beak: #E6A632;         /* mustard yellow beak & feet */
+  --beak-deep: #C48212;
+  --sunday: #D96B8A;       /* poster Sunday pink */
+  --sage: #5E8C6A;         /* poster header & seed green */
+  --rule: rgba(62, 67, 91, 0.14);
+  --rule-strong: rgba(62, 67, 91, 0.28);
+
+  --f-hand: "Gaegu", "Comic Sans MS", cursive, sans-serif;
+  --f-body: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --f-mono: "Space Mono", ui-monospace, Menlo, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(rgba(138, 95, 163, 0.055) 1px, transparent 0),
+    radial-gradient(rgba(62, 67, 91, 0.035) 1px, transparent 0);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 14px;
+  line-height: 1.45;
+  padding: 0 max(14px, env(safe-area-inset-left, 0px)) 56px;
+}
+
+button, select, input, textarea { font: inherit; color: inherit; }
+a { color: inherit; }
+.vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- TOP HUD ---------- */
+.hud-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(251, 244, 247, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1.5px solid var(--rule);
+  margin-inline: calc(max(14px, env(safe-area-inset-left, 0px)) * -1);
+  padding-inline: max(14px, env(safe-area-inset-left, 0px));
+}
+
+.hud {
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-block: 12px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.3fr) auto;
+  gap: 12px 24px;
+  align-items: center;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand-bird {
+  width: 42px;
+  height: 42px;
+  flex: none;
+  filter: drop-shadow(0 3px 5px rgba(88, 95, 125, 0.16));
+}
+.brand-text {
+  line-height: 0.95;
+}
+.brand-text b {
+  display: block;
+  font-family: var(--f-hand);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+}
+.brand-text span {
+  font-family: var(--f-hand);
+  font-size: 14px;
+  color: var(--lav-deep);
+}
+
+.lbl {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.big {
+  font-family: var(--f-mono);
+  font-size: clamp(17px, 2vw, 23px);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.small {
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.hours {
+  display: flex;
+  gap: 2px;
+  margin-top: 5px;
+}
+.hours i {
+  width: 7px;
+  height: 6px;
+  border-radius: 2px;
+  background: rgba(88, 95, 125, 0.14);
+}
+.hours i.on { background: var(--lav); }
+.hours i.cur { background: var(--beak); animation: pulseHour 1.2s ease-in-out infinite; }
+@keyframes pulseHour { 50% { opacity: 0.35; transform: scaleY(1.3); } }
+
+.next {
+  min-width: 0;
+  cursor: pointer;
+  background: var(--paper);
+  border: 1.5px solid var(--rule);
+  border-radius: 14px;
+  padding: 8px 12px;
+  text-align: left;
+  display: block;
+  width: 100%;
+  transition: border-color 0.18s ease, transform 0.15s ease;
+}
+.next:hover { border-color: var(--lav); transform: translateY(-1px); }
+.next:focus-visible { outline: 2px solid var(--lav-deep); outline-offset: 2px; }
+.next > span { display: block; }
+.next .what {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  min-width: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-top: 2px;
+}
+.next .what span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.next .todo { font-size: 11.5px; color: var(--ink-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.controls-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  justify-content: flex-end;
+  max-width: 370px;
+}
+.btn {
+  font-weight: 600;
+  font-size: 12px;
+  background: var(--paper);
+  border: 1.5px solid var(--rule-strong);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 5px 11px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.btn:hover { border-color: var(--lav-deep); background: var(--paper-tint); }
+.btn:focus-visible { outline: 2px solid var(--lav-deep); outline-offset: 2px; }
+.btn[aria-pressed="true"] {
+  background: var(--slate);
+  border-color: var(--slate);
+  color: #FFFBFD;
+}
+.btn.accent[aria-pressed="true"] {
+  background: var(--lav-deep);
+  border-color: var(--lav-deep);
+}
+.sim {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  background: var(--beak);
+  color: #2D2310;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+
+/* ---------- MAIN LAYOUT ---------- */
+.layout {
+  max-width: 1280px;
+  margin: 22px auto 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 24px;
+  align-items: start;
+}
+
+/* ---------- ANNUAL POSTER ---------- */
+.poster-shell {
+  min-width: 0;
+}
+
+.poster {
+  position: relative;
+  background: var(--paper);
+  border: 1.5px solid var(--rule);
+  border-radius: 22px;
+  padding: clamp(18px, 3vw, 34px) clamp(12px, 2.4vw, 28px) clamp(20px, 3vw, 32px);
+  box-shadow: 0 18px 46px -24px rgba(62, 67, 91, 0.22);
+  overflow-x: auto;
+}
+
+.poster-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px 20px;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1.5px dashed var(--rule);
+}
+
+.poster-title {
+  margin: 0;
+  font-family: var(--f-hand);
+  font-size: clamp(28px, 3.6vw, 40px);
+  line-height: 0.95;
+  color: var(--ink);
+  font-weight: 700;
+}
+.poster-sub {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+.poster-quip {
+  position: relative;
+  background: var(--paper-tint);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-family: var(--f-hand);
+  font-size: 17px;
+  color: var(--slate);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.poster-quip::after {
+  content: "";
+  position: absolute;
+  left: 20px;
+  bottom: -6px;
+  width: 10px;
+  height: 10px;
+  background: var(--paper-tint);
+  transform: rotate(45deg);
+}
+
+/* The 13-month weekday-aligned grid */
+.cal-stage {
+  position: relative;
+  min-width: 650px;
+  padding-top: 4px;
+}
+
+.year-bar {
+  display: grid;
+  grid-template-columns: 32px repeat(13, minmax(0, 1fr));
+  gap: 4px;
+  margin-bottom: 4px;
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--ink-soft);
+}
+.year-bar .y26 { grid-column: 2 / span 3; border-bottom: 1.5px solid rgba(94, 140, 106, 0.35); padding-bottom: 2px; color: var(--sage); }
+.year-bar .y27 { grid-column: 5 / span 10; border-bottom: 1.5px solid rgba(138, 95, 163, 0.35); padding-bottom: 2px; color: var(--lav-deep); }
+
+.month-headers {
+  display: grid;
+  grid-template-columns: 32px repeat(13, minmax(0, 1fr));
+  gap: 4px;
+  margin-bottom: 8px;
+  align-items: center;
+  text-align: center;
+}
+.mh {
+  font-family: var(--f-hand);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--sage);
+  line-height: 1;
+  user-select: none;
+}
+.mh small {
+  display: block;
+  font-family: var(--f-mono);
+  font-size: 8.5px;
+  color: var(--ink-soft);
+  letter-spacing: 0.04em;
+  margin-top: 2px;
+}
+
+.cal-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 32px repeat(13, minmax(0, 1fr));
+  gap: 2px 4px;
+  align-items: center;
+}
+
+.wday {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--sage);
+  text-align: center;
+  user-select: none;
+  height: 30px;
+  display: grid;
+  place-items: center;
+}
+.wday.sun { color: var(--sunday); }
+
+.dcell {
+  position: relative;
+  height: 30px;
+  border: 0;
+  background: transparent;
+  border-radius: 8px;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.14s ease, transform 0.12s ease;
+}
+.dcell:hover {
+  background: rgba(180, 142, 199, 0.2);
+  z-index: 4;
+}
+.dcell:focus-visible {
+  outline: 2px solid var(--lav-deep);
+  outline-offset: -1px;
+  z-index: 5;
+}
+
+.dcell.empty {
+  pointer-events: none;
+  cursor: default;
+}
+
+/* Past days: soft lavender tint + faint footprints */
+.dcell.past {
+  background: var(--lav-soft);
+}
+.dcell.past::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.34;
+  background-repeat: no-repeat;
+  background-position: 82% 76%;
+  background-size: 11px 11px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cg stroke='%238A5FA3' stroke-width='1.5' stroke-linecap='round' fill='none'%3E%3Cpath d='M8 13V4M8 8L4 5M8 8L12 5'/%3E%3C/g%3E%3C/svg%3E");
+}
+.dcell.past:nth-child(even)::before {
+  background-position: 18% 76%;
+  transform: scaleX(-1);
+}
+
+.dcell.today {
+  background: rgba(230, 166, 50, 0.24);
+  box-shadow: inset 0 0 0 1.8px var(--beak);
+  z-index: 3;
+}
+.dcell.today .dnum {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.dnum {
+  position: relative;
+  z-index: 2;
+  font-size: 12.5px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  transition: opacity 0.15s;
+}
+.dcell.sun .dnum { color: var(--sunday); font-weight: 600; }
+.dcell.past .dnum { color: rgba(62, 67, 91, 0.72); }
+
+/* Entry window vertical strips inside cells */
+.win-bars {
+  position: absolute;
+  inset: 1px 2px;
+  display: flex;
+  justify-content: flex-start;
+  gap: 1.5px;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  border-radius: 6px;
+}
+.win-bar {
+  width: 3px;
+  height: 100%;
+  border-radius: 2px;
+  opacity: 0;
+  transition: opacity 0.18s ease, width 0.18s ease;
+}
+body.show-windows .win-bar { opacity: 0.34; }
+.win-bar.hl {
+  opacity: 0.78 !important;
+  width: 5px;
+}
+
+/* Seeds on important days */
+.seeds {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  z-index: 3;
+  pointer-events: none;
+}
+.dcell.has-seed .dnum {
+  position: absolute;
+  top: 1px;
+  left: 3px;
+  font-size: 8.5px;
+  opacity: 0.65;
+  line-height: 1;
+}
+.seed {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  transition: transform 0.16s cubic-bezier(.2,.9,.3,1.3), opacity 0.16s;
+  filter: drop-shadow(0 1px 1.5px rgba(62, 67, 91, 0.18));
+}
+.dcell:hover .seed { transform: scale(1.22) rotate(-8deg); }
+.seed.multi { width: 13px; height: 13px; }
+.seed.eaten { opacity: 0.45; }
+.seed-more {
+  position: absolute;
+  right: 2px;
+  bottom: 1px;
+  font-family: var(--f-mono);
+  font-size: 8px;
+  font-weight: 700;
+  color: var(--ink);
+  background: rgba(255, 251, 253, 0.85);
+  border-radius: 4px;
+  padding: 0 2px;
+  line-height: 1.1;
+}
+
+/* Diary note pin */
+.note-pin {
+  position: absolute;
+  right: 2px;
+  top: 1px;
+  font-size: 8.5px;
+  line-height: 1;
+  color: var(--lav-deep);
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* Highlighted competition cells on hover */
+.dcell.comp-hl {
+  box-shadow: inset 0 0 0 1.8px var(--hl-color, var(--lav-deep));
+  background: rgba(180, 142, 199, 0.22);
+}
+
+/* Hidden expected / skipped */
+body.no-expected .is-exp { display: none !important; }
+
+/* ---------- THE HOPPING PIGEON ON THE BOARD ---------- */
+.pigeon-sprite {
+  position: absolute;
+  z-index: 12;
+  width: 36px;
+  height: 36px;
+  pointer-events: none;
+  transform: translate(-50%, -68%);
+  transition: left 0.34s cubic-bezier(.25,.9,.35,1.25), top 0.34s cubic-bezier(.25,.9,.35,1.25), opacity 0.2s ease;
+  filter: drop-shadow(0 4px 5px rgba(62, 67, 91, 0.26));
+}
+.pigeon-sprite.hopping .pigeon-inner {
+  animation: pigeonHop 0.34s cubic-bezier(.3,.9,.4,1);
+}
+@keyframes pigeonHop {
+  0% { transform: translateY(0) rotate(0deg); }
+  45% { transform: translateY(-13px) rotate(-10deg) scale(1.08); }
+  80% { transform: translateY(2px) rotate(4deg) scale(0.96); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+.pigeon-sprite.hidden-away { opacity: 0; }
+
+/* ---------- FLY-IN PIGEON ON TODAY HOVER ---------- */
+.fly-pigeon {
+  position: fixed;
+  z-index: 60;
+  width: 68px;
+  height: 68px;
+  pointer-events: none;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  transform: translate(110vw, -20vh) scale(0.85);
+  transition: transform 0.72s cubic-bezier(.16, 1, .3, 1), opacity 0.22s ease;
+  filter: drop-shadow(0 10px 14px rgba(62, 67, 91, 0.28));
+}
+.fly-pigeon.flying {
+  opacity: 1;
+}
+.fly-pigeon .wing-flap {
+  transform-origin: 36px 38px;
+}
+.fly-pigeon.flapping .wing-flap {
+  animation: wingFlap 0.16s ease-in-out infinite alternate;
+}
+@keyframes wingFlap {
+  from { transform: rotate(-28deg) scaleY(1.08); }
+  to { transform: rotate(22deg) scaleY(0.82); }
+}
+
+.today-bubble {
+  position: fixed;
+  z-index: 61;
+  pointer-events: none;
+  width: 248px;
+  background: var(--paper);
+  border: 2px solid var(--lav);
+  border-radius: 18px;
+  padding: 11px 14px;
+  box-shadow: 0 18px 36px -14px rgba(62, 67, 91, 0.34);
+  opacity: 0;
+  transform: translate(-50%, -100%) scale(0.92);
+  transition: opacity 0.2s ease, transform 0.24s cubic-bezier(.2,.9,.3,1.2);
+}
+.today-bubble.show {
+  opacity: 1;
+  transform: translate(-50%, -108%) scale(1);
+}
+.today-bubble::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -8px;
+  width: 13px;
+  height: 13px;
+  background: var(--paper);
+  border-right: 2px solid var(--lav);
+  border-bottom: 2px solid var(--lav);
+  transform: translateX(-50%) rotate(45deg);
+}
+.tb-quip {
+  font-family: var(--f-hand);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.08;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.tb-time {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  color: var(--lav-deep);
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+.tb-bar {
+  display: grid;
+  grid-template-columns: repeat(24, 1fr);
+  gap: 2px;
+  height: 8px;
+}
+.tb-bar span {
+  border-radius: 2px;
+  background: rgba(88, 95, 125, 0.14);
+}
+.tb-bar span.on { background: var(--lav); }
+.tb-bar span.cur { background: var(--beak); }
+
+/* ---------- SIDE PANELS ---------- */
+.side {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.panel {
+  background: var(--paper);
+  border: 1.5px solid var(--rule);
+  border-radius: 18px;
+  padding: 18px 18px 20px;
+  box-shadow: 0 12px 28px -20px rgba(62, 67, 91, 0.18);
+}
+.panel h2 {
+  margin: 0 0 10px;
+  font-family: var(--f-hand);
+  font-size: 30px;
+  line-height: 0.9;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.upnext {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.upnext li + li { border-top: 1px solid var(--rule); }
+.upnext button {
+  width: 100%;
+  background: none;
+  border: 0;
+  padding: 9px 4px;
+  border-radius: 8px;
+  text-align: left;
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  transition: background 0.14s;
+}
+.upnext button:hover { background: var(--paper-tint); }
+.when {
+  font-family: var(--f-mono);
+  font-size: 9.5px;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.when b {
+  display: block;
+  font-family: var(--f-body);
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.ev-name { font-weight: 600; font-size: 13px; line-height: 1.3; color: var(--ink); }
+.ev-sub { font-size: 11.5px; color: var(--ink-soft); display: flex; gap: 6px; align-items: center; margin-top: 2px; }
+.ev-sub .rel { margin-left: auto; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--lav-deep); font-weight: 700; }
+.tag {
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border: 1px solid currentColor;
+  padding: 0 4px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+/* Legend */
+.legend {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 9px 10px;
+  align-items: center;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+.legend svg { width: 24px; height: 24px; justify-self: center; }
+
+/* Diary Form */
+.field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+.field label { font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+.row2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 8px; }
+input[type=date], select, textarea {
+  width: 100%;
+  background: var(--bg);
+  border: 1.5px solid var(--rule);
+  border-radius: 10px;
+  padding: 7px 9px;
+  color: var(--ink);
+  font-size: 13px;
+}
+textarea { min-height: 74px; resize: vertical; }
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--lav-deep); border-color: var(--lav-deep); }
+
+.pbtn {
+  background: var(--slate);
+  color: #FFFBFD;
+  border: 0;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-weight: 600;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.pbtn:hover { background: var(--ink); }
+.pbtn.alt { background: transparent; color: var(--ink); border: 1.5px solid var(--rule-strong); }
+.pbtn.alt:hover { background: var(--paper-tint); border-color: var(--lav-deep); }
+.btnrow { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+.dbstate { font-size: 11.5px; color: var(--ink-soft); margin: 8px 0 0; }
+
+.notes {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  max-height: 360px;
+  overflow: auto;
+}
+.notes li { border-top: 1px solid var(--rule); padding: 9px 0; }
+.notes .nh { display: flex; gap: 7px; align-items: center; font-size: 11.5px; color: var(--ink-soft); }
+.notes .nt { white-space: pre-wrap; word-break: break-word; font-size: 13px; margin-top: 3px; color: var(--ink); }
+.linkbtn { background: none; border: 0; padding: 0; color: var(--lav-deep); text-decoration: underline; cursor: pointer; font-size: 11.5px; }
+.linkbtn.danger { color: var(--sunday); }
+.empty { font-size: 12.5px; color: var(--ink-soft); margin: 8px 0 0; }
+
+.csvbox { margin-top: 10px; }
+.csvbox textarea { font-family: var(--f-mono); font-size: 10.5px; min-height: 100px; }
+
+/* The 17 Directory */
+.complist { list-style: none; margin: 0; padding: 0; }
+.complist li {
+  border-top: 1px solid var(--rule);
+  padding: 10px 6px;
+  border-radius: 10px;
+  display: grid;
+  grid-template-columns: 12px minmax(0, 1fr);
+  gap: 4px 10px;
+  transition: background 0.14s;
+}
+.complist li:hover { background: var(--paper-tint); }
+.complist .nm { font-weight: 600; font-size: 13px; line-height: 1.3; }
+.complist .nm a { text-decoration: none; }
+.complist .nm a:hover { text-decoration: underline; }
+.complist .meta { grid-column: 2; font-size: 11.5px; color: var(--ink-soft); }
+.complist select { grid-column: 2; width: auto; max-width: 100%; padding: 4px 8px; font-size: 12px; margin-top: 2px; }
+
+/* ---------- SPEECH-BUBBLE POP-UP CARD & TOASTS ---------- */
+.card {
+  position: fixed;
+  z-index: 50;
+  right: calc(16px + env(safe-area-inset-right, 0px));
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  width: min(400px, calc(100vw - 32px));
+  max-height: calc(100vh - 100px);
+  overflow: auto;
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--cc, var(--lav));
+  border-top-width: 9px;
+  border-radius: 20px;
+  box-shadow: 0 28px 64px -18px rgba(62, 67, 91, 0.36);
+  padding: 18px 20px 20px;
+  animation: popIn 0.28s cubic-bezier(.2,.9,.3,1.18);
+}
+@keyframes popIn {
+  from { transform: translateY(22px) scale(0.95); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+.card .x {
+  position: absolute;
+  right: 10px;
+  top: 8px;
+  background: var(--paper-tint);
+  border: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-size: 19px;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+}
+.card .x:hover { background: var(--paper-deep); }
+.card .eyebrow {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lav-deep);
+  margin-bottom: 5px;
+  padding-right: 32px;
+}
+.card h3 { margin: 0; font-size: 13px; font-weight: 600; color: var(--ink-soft); }
+.card .label {
+  margin: 2px 0 8px;
+  font-family: var(--f-hand);
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 0.96;
+  color: var(--ink);
+}
+.card .cd {
+  font-family: var(--f-mono);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  margin: 2px 0 8px;
+}
+.card .cd.past { color: var(--ink-soft); }
+.card dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 5px 12px; margin: 10px 0; font-size: 12.5px; }
+.card dt { font-family: var(--f-mono); font-size: 9.5px; text-transform: uppercase; color: var(--ink-soft); padding-top: 2px; }
+.card dd { margin: 0; }
+.card .todo {
+  background: var(--paper-tint);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 13px;
+  margin: 10px 0;
+}
+.card .todo b {
+  display: block;
+  font-family: var(--f-hand);
+  font-size: 17px;
+  color: var(--lav-deep);
+  margin-bottom: 1px;
+}
+.card .golink { display: inline-flex; gap: 5px; align-items: center; font-weight: 700; color: var(--lav-deep); text-decoration: none; }
+.card .golink:hover { text-decoration: underline; }
+.card hr { border: 0; border-top: 1px dashed var(--rule-strong); margin: 14px 0; }
+.card ul.plain { list-style: none; margin: 6px 0; padding: 0; }
+.card ul.plain li { padding: 6px 0; border-top: 1px solid var(--rule); font-size: 13px; }
+.card ul.plain button { background: none; border: 0; padding: 0; text-align: left; cursor: pointer; color: var(--ink); display: flex; gap: 8px; align-items: center; }
+
+.toasts {
+  position: fixed;
+  z-index: 49;
+  left: calc(16px + env(safe-area-inset-left, 0px));
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 8px;
+  width: min(320px, calc(100vw - 32px));
+  pointer-events: none;
+}
+.toast {
+  pointer-events: auto;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1.5px solid var(--rule);
+  border-left: 7px solid var(--cc, var(--lav));
+  border-radius: 14px;
+  padding: 9px 12px;
+  font-size: 12.5px;
+  box-shadow: 0 14px 28px -12px rgba(62, 67, 91, 0.28);
+  cursor: pointer;
+  animation: popIn 0.22s ease-out;
+}
+.toast .lbl { color: var(--lav-deep); }
+
+.foot {
+  max-width: 1280px;
+  margin: 18px auto 0;
+  font-size: 12px;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+@media (max-width: 1080px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .side { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 18px; }
+}
+@media (max-width: 900px) {
+  .hud { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px 16px; }
+  .brand { grid-column: 1 / -1; }
+  .controls-col { grid-column: 1 / -1; align-items: flex-start; }
+  .controls { justify-content: flex-start; max-width: none; }
+}
+@media (max-width: 600px) {
+  .hud-wrap { position: static; }
+  .hud { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .pigeon-sprite, .fly-pigeon, .today-bubble, .card, .toast { transition: none; animation: none; }
+  .hours i.cur { animation: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="hud-wrap">
+  <header class="hud" id="hud">
+    <div class="brand">
+      <svg class="brand-bird" viewBox="0 0 64 64" aria-hidden="true">
+        <ellipse cx="32" cy="57" rx="14" ry="3.2" fill="#EBDCE8"/>
+        <path d="M28 45 L25 55 M25 55 L20 56 M25 55 L28 57 M35 45 L41 51 M41 51 L46 49 M41 51 L44 55" stroke="#E6A632" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+        <path d="M22 39 L8 46 L14 48 L26 44 Z" fill="#4E5573"/>
+        <path d="M22 37 C22 25 30 16 36 16 C40 16 43 20 43 25 C43 32 42 42 34 46 C27 49 20 44 22 37 Z" fill="#B48EC7"/>
+        <path d="M31 24 C32 18 34 15 38 15 C42 15 44 18 44 22 C44 26 42 29 41 31 C36 30 33 28 31 24 Z" fill="#585F7D"/>
+        <path d="M16 40 C19 30 28 24 36 27 C41 29 40 38 33 43 C27 46 19 45 16 40 Z" fill="#C7A6D8"/>
+        <path d="M16 40 C20 38 26 39 30 42 L15 45 Z" fill="#4E5573"/>
+        <path d="M43 19 L50 21 L44 23.5 Z" fill="#E6A632"/>
+        <circle cx="40" cy="19.5" r="2.2" fill="#FFFBFD"/>
+        <circle cx="40.4" cy="19.5" r="1.2" fill="#2E3245"/>
+      </svg>
+      <div class="brand-text">
+        <b>Deadline Pigeon</b>
+        <span>I came, I saw, I panicked</span>
+      </div>
+    </div>
+
+    <div>
+      <div class="lbl">Footprints left · season so far</div>
+      <div class="big" id="elapsed">—</div>
+      <div class="small" id="elapsed-sub">since 1 Oct 2026</div>
+      <div class="hours" id="hours" aria-label="Hours of today passed"></div>
+    </div>
+
+    <button class="next" id="next" type="button" aria-label="Open the next seed">
+      <span class="lbl">Next seed in</span>
+      <span class="big" id="next-cd">—</span>
+      <span class="what" id="next-what"></span>
+      <span class="todo" id="next-todo"></span>
+    </button>
+
+    <div class="controls-col">
+      <div class="controls" role="group" aria-label="Clock and view controls">
+        <button class="btn accent" id="btn-ff" type="button" aria-pressed="false">▶▶ Hop fast</button>
+        <button class="btn" id="sp-day" type="button" aria-pressed="true">1d/s</button>
+        <button class="btn" id="sp-week" type="button" aria-pressed="false">1wk/s</button>
+        <button class="btn" id="btn-now" type="button">Back to now</button>
+        <button class="btn" id="tg-win" type="button" aria-pressed="false">Entry windows</button>
+        <button class="btn" id="tg-exp" type="button" aria-pressed="true">Expected dates</button>
+        <button class="btn" id="go-diary" type="button">Diary</button>
+      </div>
+      <span class="sim" id="sim" hidden></span>
+    </div>
+  </header>
+</div>
+
+<main class="layout">
+  <section class="poster-shell" aria-label="2026 to 2027 Annual Calendar Poster">
+    <div class="poster">
+      <div class="poster-top">
+        <div>
+          <h1 class="poster-title">2026–27 Competition Season</h1>
+          <p class="poster-sub">Single-scroll annual poster · Hover <strong>today</strong> to summon the pigeon to your exact hour · Click any seed or day.</p>
+        </div>
+        <div class="poster-quip" id="poster-quip">“I came, I saw, I panicked &amp; left”</div>
+      </div>
+
+      <div class="cal-stage" id="cal-stage">
+        <div class="year-bar" aria-hidden="true">
+          <span></span>
+          <span class="y26">2026</span>
+          <span class="y27">2027</span>
+        </div>
+        <div class="month-headers" id="month-headers"></div>
+        <div class="cal-grid" id="cal-grid"></div>
+
+        <!-- The hopping pigeon that lives on the current day -->
+        <div class="pigeon-sprite" id="pigeon-sprite" aria-hidden="true">
+          <div class="pigeon-inner">
+            <svg viewBox="0 0 64 64" width="36" height="36">
+              <ellipse cx="32" cy="57" rx="13" ry="3" fill="rgba(138,95,163,0.28)"/>
+              <path d="M28 45 L25 55 M25 55 L20 56 M25 55 L28 57 M35 45 L42 50 M42 50 L47 48 M42 50 L45 54" stroke="#E6A632" stroke-width="3" stroke-linecap="round" fill="none"/>
+              <path d="M22 39 L8 46 L14 48 L26 44 Z" fill="#4E5573"/>
+              <path d="M22 37 C22 25 30 16 36 16 C40 16 43 20 43 25 C43 32 42 42 34 46 C27 49 20 44 22 37 Z" fill="#B48EC7"/>
+              <path d="M31 24 C32 18 34 15 38 15 C42 15 44 18 44 22 C44 26 42 29 41 31 C36 30 33 28 31 24 Z" fill="#585F7D"/>
+              <path d="M16 40 C19 30 28 24 36 27 C41 29 40 38 33 43 C27 46 19 45 16 40 Z" fill="#C7A6D8"/>
+              <path d="M16 40 C20 38 26 39 30 42 L15 45 Z" fill="#4E5573"/>
+              <path d="M43 19 L51 21 L44 23.5 Z" fill="#E6A632"/>
+              <circle cx="40" cy="19.5" r="2.3" fill="#FFFBFD"/>
+              <circle cx="40.5" cy="19.5" r="1.25" fill="#2E3245"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <section class="panel" aria-labelledby="h-up">
+      <h2 id="h-up">Up next</h2>
+      <ul class="upnext" id="upnext"></ul>
+    </section>
+
+    <section class="panel" id="diary" aria-labelledby="h-diary">
+      <h2 id="h-diary">Diary</h2>
+      <form id="nf" autocomplete="off">
+        <div class="row2">
+          <div class="field"><label for="nf-date">Date</label><input type="date" id="nf-date" min="2026-10-01" max="2027-10-31" required></div>
+          <div class="field"><label for="nf-comp">Competition</label><select id="nf-comp"></select></div>
+        </div>
+        <div class="field"><label for="nf-text">Note</label><textarea id="nf-text" placeholder="Idea, to-do, panic level, how the brief went…" required></textarea></div>
+        <input type="hidden" id="nf-id">
+        <div class="btnrow">
+          <button class="pbtn" id="nf-save" type="submit">Save note</button>
+          <button class="pbtn alt" id="nf-cancel" type="button" hidden>Cancel edit</button>
+          <button class="pbtn alt" id="csv-btn" type="button">Export CSV</button>
+        </div>
+        <p class="dbstate" id="dbstate">Saved locally in this browser. Export CSV anytime to back up.</p>
+      </form>
+      <div class="csvbox" id="csvbox" hidden>
+        <label class="lbl" for="csv-text">Your notes as CSV</label>
+        <textarea id="csv-text" readonly></textarea>
+        <div class="btnrow" style="margin-top:6px">
+          <button class="pbtn alt" id="csv-copy" type="button">Copy CSV</button>
+          <span class="empty" id="csv-msg" style="margin:0"></span>
+        </div>
+      </div>
+      <ul class="notes" id="notes"></ul>
+    </section>
+
+    <section class="panel" aria-labelledby="h-key">
+      <h2 id="h-key">Key</h2>
+      <div class="legend" id="legend"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="h-comps">
+      <h2 id="h-comps">The 17</h2>
+      <p class="empty" style="margin:-4px 0 10px">Hover any competition to light up its entry window on the poster. “Skipping” fades it off.</p>
+      <ul class="complist" id="complist"></ul>
+    </section>
+  </aside>
+</main>
+
+<p class="foot">Dates checked against each organiser's site for the 2026–27 cycle. Dashed rings are expected dates based on last year's timing—confirm on the official page before submitting. Times show in your local time zone.</p>
+
+<!-- Flying pigeon + speech bubble when hovering TODAY -->
+<div class="fly-pigeon" id="fly-pigeon" aria-hidden="true">
+  <svg viewBox="0 0 72 72" width="68" height="68">
+    <path d="M24 44 L8 50 L14 53 L28 49 Z" fill="#4E5573"/>
+    <path d="M24 40 C24 29 33 21 40 21 C45 21 48 25 48 30 C48 37 45 46 37 49 C29 52 22 47 24 40 Z" fill="#B48EC7"/>
+    <path d="M35 28 C36 21 39 18 43 18 C47 18 50 21 50 26 C50 30 48 33 46 35 C41 34 38 32 35 28 Z" fill="#585F7D"/>
+    <g class="wing-flap">
+      <path d="M32 34 C22 16 10 14 6 20 C4 24 12 36 28 42 Z" fill="#C7A6D8" stroke="#585F7D" stroke-width="1.5"/>
+      <path d="M12 22 L25 35 M16 20 L27 33" stroke="#4E5573" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <path d="M49 23 L58 25 L50 28 Z" fill="#E6A632"/>
+    <circle cx="45.5" cy="23.5" r="2.5" fill="#FFFBFD"/>
+    <circle cx="46" cy="23.5" r="1.35" fill="#2E3245"/>
+    <path d="M32 49 L30 56 M38 48 L42 54" stroke="#E6A632" stroke-width="2.6" stroke-linecap="round"/>
+  </svg>
+</div>
+
+<div class="today-bubble" id="today-bubble" aria-hidden="true">
+  <div class="tb-quip" id="tb-quip"></div>
+  <div class="tb-time"><span id="tb-clock"></span><span id="tb-pct"></span></div>
+  <div class="tb-bar" id="tb-bar"></div>
+</div>
+
+<div class="card" id="card" role="dialog" aria-labelledby="card-label" hidden></div>
+<div class="toasts" id="toasts"></div>
+<div class="vh" aria-live="polite" id="live"></div>
+
+<script>
+(function(){
+'use strict';
+
+const DATA = {
+  "season": { "start": "2026-10-01", "end": "2027-10-31", "asOf": "2026-10-16" },
+  "competitions": [
+    {"id":"clio","name":"Clio Awards 2027 — Student","org":"The Clios","color":"#2E6F8E","who":"Students enrolled (full- or part-time) while making the work","team":"Solo or team","fee":"$50 single / $75 campaign — same at every deadline","eligibility":"Work produced while enrolled and first public between 1 Aug 2025 and 5 Mar 2027.","prepare":"Finish the work and a short case film or board. The student fee never rises, so aim for the 15 Jan deadline and keep 19 Feb as your backup.","link":"https://clios.com/the-clio-awards/entry-information/key-dates/"},
+    {"id":"webby","name":"Webby Awards (31st) — Student entry","org":"The Webby Awards / IADAS","color":"#8A5FA3","who":"Students (student fee tier); open worldwide","team":"Solo or team","fee":"$105 early / $115 after","eligibility":"One-off work (videos, films, campaigns) must be first published October 2025 or later. Ongoing work (sites, apps, social) must be live when you enter.","prepare":"Pick the right category (Advertising, Video, Social, Creators, AI…). Enter by 30 Oct for the lower fee; refunds only until 4 Nov.","link":"https://www.webbyawards.com/eligibility-and-guidelines/"},
+    {"id":"eurobestyc","name":"Eurobest Young Creatives","org":"Eurobest (LIONS)","color":"#D4932A","who":"Young professionals under 30 (born on/after 26 Nov 1995) working in Europe","team":"Pairs","fee":"Registration through a Eurobest pass (fee not listed)","eligibility":"Teams of two working professionals based in Europe, both under 30.","prepare":"Lock in your partner and register by 30 Oct. Keep 6–9 Nov clear: the brief is revealed live and work is due three days later.","link":"https://www.eurobest.com/competitions"},
+    {"id":"youngones","name":"Young Ones 2027","org":"The One Club for Creativity","color":"#4A527A","who":"Students 18+ in undergrad, grad or portfolio programmes; grads after 18 Mar 2026; under 2 yrs pro experience","team":"Solo or team","fee":"$45 early → $55 standard → $65 final ($75 after)","eligibility":"Four shows in one: Young Ones One Show, ADC, TDC and Portfolio, plus the Ari Weiss Award and Client Pitch.","prepare":"Download the briefs as they drop (CapCut, Cesar, Chipotle, Huggies Pull-Ups and more). Entering by 11 Dec saves up to $20 per entry.","link":"https://youngones.org/"},
+    {"id":"newblood","name":"D&AD New Blood Awards 2027","org":"D&AD","color":"#4E8561","who":"Students enrolled on a further/higher-education course (any age), worldwide","team":"Solo or team","fee":"See D&AD (not confirmed for 2027)","eligibility":"Last year: students enrolled on 1 January of the award year were automatically eligible. Real briefs from real brands.","prepare":"Briefs usually drop around Halloween. Download the ones you like and start early; the entry site opens in January.","link":"https://www.dandad.org/awards/new-blood-awards"},
+    {"id":"andy","name":"ANDY Awards 2027 — Student","org":"The Advertising Club of New York","color":"#C26844","who":"Students at an accredited institution, not employed in advertising; school projects accepted","team":"Solo or team","fee":"$100 per idea + 8% processing (2026 rate)","eligibility":"Best student work wins the Glenn C. Smith Award plus a $10,000 scholarship.","prepare":"One idea can include up to three executions. Write the 200-word context note early.","link":"https://www.andyawards.com/faq/"},
+    {"id":"younglions","name":"Young Lions 2027 (Cannes Lions)","org":"Cannes Lions + national reps","color":"#C94E61","who":"Under 30 at Cannes (e.g. born on/after 25 Jun 1996); student and pro tracks vary by country","team":"Pairs","fee":"Set by your national rep","eligibility":"Each country picks its team through a local competition run by the Cannes Lions representative. Example: Vietnam's registration runs 2 Oct 2026 – 23 Feb 2027, brief day 27 Feb, final 11 Apr.","prepare":"Find your country's Cannes Lions rep and check the national round dates now — some already have registration open.","link":"https://www.canneslions.com/"},
+    {"id":"hatchuel","name":"Roger Hatchuel Student Academy 2027","org":"Cannes Lions","color":"#8E7EC2","who":"Full-time students in their final year, aged 18–25","team":"Individual","fee":"Not stated","eligibility":"You can't apply directly: national Festival Representatives nominate students. Part of the process is a two-minute application video.","prepare":"Contact your national rep in early 2027, and have a two-minute video about yourself ready.","link":"https://www.canneslions.com/learning/academies/roger-hatchuel"},
+    {"id":"futurelions","name":"Future Lions 2027","org":"AKQA × Cannes Lions","color":"#4E89B8","who":"Students and young innovators","team":"Teams","fee":"Not stated","eligibility":"Open brief: pick any brand and show how technology could shape a better future. Winners are honoured at the Cannes Lions ceremony.","prepare":"Start scouting brands and tech ideas in early spring. Past deadlines landed in mid-April.","link":"https://www.canneslions.com/partnerships/our-partners/akqa"},
+    {"id":"nsac","name":"AAF NSAC 2026–27 (Rocket Mortgage)","org":"American Advertising Federation","color":"#68778C","who":"US college teams; every member must be a dues-paying AAF College Chapter member","team":"Campus team","fee":"AAF chapter dues","eligibility":"Full integrated campaign for Rocket Mortgage, pitched to a jury. Districts → semi-finals → 8 national finalists.","prepare":"Join your campus AAF chapter team. Research, strategy, creative and the pitch all build toward spring districts.","link":"https://aaf.org/nsac"},
+    {"id":"younglotus","name":"ADFEST 2027 — Young Lotus Workshop","org":"ADFEST","color":"#829442","who":"30 or under, at least 1 year in the industry; Asia-Pacific & Middle East","team":"Pairs","fee":"No participation fee (ADFEST covers hotel and most meals)","eligibility":"Teams are selected by ADFEST local representatives in each market. Includes a 24-hour live brief.","prepare":"Ask your local ADFEST rep how your market selects its team. Some markets (e.g. the Philippines) already picked theirs in September.","link":"https://adfest.com/Home/YoungLotus/aboutWorkshop.html"},
+    {"id":"youngguns","name":"ADC Young Guns","org":"The One Club for Creativity","color":"#D9A425","who":"Creatives 30 or under with at least two years working (full-time or freelance)","team":"Individual","fee":"Reduced fee before the regular deadline","eligibility":"Portfolio award: mix professional and personal work. YG24 entries closed 24 Sep 2026.","prepare":"Keep your portfolio updated through the year so you're ready when YG25 opens in summer 2027.","link":"https://youngguns.org/"},
+    {"id":"liaisons","name":"LIA Creative LIAisons 2027","org":"London International Awards","color":"#D17B8B","who":"Working creatives aged 21–30 (some 31–35 considered)","team":"Individual","fee":"Free — LIA covers flights and hotel","eligibility":"Nominated by agencies, networks, ad clubs and associations. A few self-nominations for the virtual programme only.","prepare":"Ask your agency or local ad club whether they have a nomination slot.","link":"https://www.liaawards.com/creative_liaisons/"},
+    {"id":"lionsasia","name":"LIONS Asia 2027 (was Spikes Asia)","org":"LIONS","color":"#3B8C88","who":"APAC creatives; young-talent competition details TBC","team":"—","fee":"Not announced","eligibility":"Spikes Asia has become LIONS Asia, moving to September in Singapore. Young Spikes was for 30 and under; its successor hasn't been announced.","prepare":"Watch for the young-talent competition announcement when entries open in April.","link":"https://www.spikes.asia/news/spikes-asia-evolves-into-lions-asia"},
+    {"id":"cliomusic","name":"Clio Music 2027 — Student work","org":"The Clios","color":"#6E9462","who":"Students; work produced while enrolled","team":"Solo or team","fee":"See Clio Music entry fees","eligibility":"Student work produced while enrolled between 18 Aug 2025 and 11 Jun 2027.","prepare":"Good fit for music-led work (music videos, artist campaigns, use of music in ads).","link":"https://clios.com/clio-music/entry-information/key-dates/"},
+    {"id":"nyf","name":"NYF Advertising Awards 2027 — Student","org":"New York Festivals","color":"#43619E","who":"Students","team":"Solo or team","fee":"$100 per student entry, flat (2025 rules)","eligibility":"2027 dates not published yet; the timing below follows last cycle.","prepare":"Reuse work already made for Young Ones / New Blood; the student fee is flat all season.","link":"https://nyfadvertising.com/Competition/Rules"},
+    {"id":"goldendrum","name":"Golden Drum 2027 — Young Drummers","org":"Golden Drum","color":"#A3485B","who":"Creatives under 30","team":"—","fee":"Not stated","eligibility":"2026 edition is closed. 2027 competition details TBC.","prepare":"Check back in summer 2027.","link":"https://goldendrum.com/young-drummers"}
+  ],
+  "windows": [
+    {"comp":"clio","start":"2026-09-14","end":"2027-02-19","label":"Entries open","status":"confirmed"},
+    {"comp":"webby","start":"2026-09-15","end":"2027-02-05","label":"Entries open (final dates expected)","status":"expected"},
+    {"comp":"eurobestyc","start":"2026-09-08","end":"2026-11-09","label":"Registration + competition sprint","status":"confirmed"},
+    {"comp":"youngones","start":"2026-10-16","end":"2027-03-19","label":"Entries open","status":"confirmed"},
+    {"comp":"newblood","start":"2026-10-30","end":"2027-03-16","label":"Briefs out → entry deadline","status":"expected"},
+    {"comp":"andy","start":"2026-12-01","end":"2027-03-17","label":"Entries open","status":"expected"},
+    {"comp":"younglions","start":"2027-01-04","end":"2027-04-30","label":"National selection rounds (most countries)","status":"expected"},
+    {"comp":"nsac","start":"2026-10-01","end":"2027-04-09","label":"Campaign build → districts","status":"expected"},
+    {"comp":"cliomusic","start":"2027-01-05","end":"2027-05-21","label":"Entries open","status":"confirmed"},
+    {"comp":"nyf","start":"2027-01-15","end":"2027-04-22","label":"Entries open","status":"expected"},
+    {"comp":"futurelions","start":"2027-02-15","end":"2027-04-12","label":"Brief live","status":"expected"},
+    {"comp":"liaisons","start":"2027-05-01","end":"2027-10-01","label":"Virtual coaching → Las Vegas","status":"expected"},
+    {"comp":"youngguns","start":"2027-07-15","end":"2027-09-23","label":"YG25 entries open","status":"expected"}
+  ],
+  "events": [
+    {"comp":"clio","date":"2026-10-23","time":"2026-10-23T23:59:00-04:00","type":"milestone","status":"confirmed","label":"1st deadline","tz":"11:59pm ET","todo":"Pro fees rise after this; the student fee stays the same. Good checkpoint to have a rough cut."},
+    {"comp":"clio","date":"2026-12-11","time":"2026-12-11T23:59:00-05:00","type":"milestone","status":"confirmed","label":"2nd deadline","tz":"11:59pm ET","todo":"Checkpoint: work should be close to final."},
+    {"comp":"clio","date":"2027-01-15","time":"2027-01-15T23:59:00-05:00","type":"deadline","status":"confirmed","label":"3rd deadline — target this one","tz":"11:59pm ET","todo":"Submit now so you aren't racing the final deadline."},
+    {"comp":"clio","date":"2027-02-19","time":"2027-02-19T23:59:00-05:00","type":"deadline","status":"confirmed","label":"FINAL deadline","tz":"11:59pm ET","todo":"Last chance. Physical pieces must also arrive by today."},
+    {"comp":"clio","date":"2027-04-15","type":"result","status":"confirmed","label":"Shortlist announced","todo":"Check the shortlist."},
+    {"comp":"clio","date":"2027-04-19","type":"result","status":"confirmed","label":"Bronze / Silver / Gold winners","todo":"Winners revealed."},
+    {"comp":"clio","date":"2027-05-11","type":"event","status":"confirmed","label":"Clio Awards ceremony, NYC","todo":"Grand Clios revealed."},
+    {"comp":"webby","date":"2026-10-30","type":"deadline","status":"confirmed","label":"Early entry deadline ($105 student)","todo":"Enter today for the lower student fee."},
+    {"comp":"webby","date":"2026-11-04","type":"milestone","status":"confirmed","label":"Last day to withdraw for a refund","todo":"After today, entry fees are non-refundable."},
+    {"comp":"webby","date":"2026-12-18","type":"deadline","status":"expected","label":"Final deadline (expected)","todo":"Last year's final deadline was 19 Dec — confirm on the Webby site."},
+    {"comp":"webby","date":"2027-02-05","type":"deadline","status":"expected","label":"Extended deadline (expected)","todo":"Last year's extended deadline was 6 Feb — confirm on the Webby site."},
+    {"comp":"webby","date":"2027-04-15","type":"result","status":"expected","label":"Nominees announced (mid-April, expected)","todo":"If nominated, rally People's Voice votes."},
+    {"comp":"eurobestyc","date":"2026-10-30","type":"deadline","status":"confirmed","label":"Registration closes","todo":"Register your pair today."},
+    {"comp":"eurobestyc","date":"2026-11-06","time":"2026-11-06T14:00:00Z","type":"brief","status":"confirmed","label":"Live briefing — brief revealed","tz":"2pm GMT","todo":"Brief goes live. Clear your weekend."},
+    {"comp":"eurobestyc","date":"2026-11-09","time":"2026-11-09T14:00:00Z","type":"deadline","status":"confirmed","label":"Competition deadline","tz":"2pm GMT","todo":"Submit before 2pm GMT."},
+    {"comp":"eurobestyc","date":"2026-12-02","type":"result","status":"expected","label":"Winners announced (December, date TBC)","todo":"Winners revealed in December."},
+    {"comp":"eurobestyc","date":"2027-09-08","type":"open","status":"expected","label":"2027 edition registration opens (expected)","todo":"Last year registration opened 8 Sep."},
+    {"comp":"youngones","date":"2026-10-16","type":"brief","status":"confirmed","label":"Entries open — briefs rolling out","todo":"Log in and download the briefs as they drop."},
+    {"comp":"youngones","date":"2026-12-11","type":"deadline","status":"confirmed","label":"Early deadline ($45)","todo":"Enter now to save $10–20 per entry."},
+    {"comp":"youngones","date":"2027-03-12","type":"deadline","status":"confirmed","label":"Standard deadline ($55)","todo":"Standard fee ends today."},
+    {"comp":"youngones","date":"2027-03-19","type":"deadline","status":"confirmed","label":"FINAL deadline ($65)","todo":"Final deadline. After today, entries cost $75."},
+    {"comp":"youngones","date":"2027-05-10","type":"event","status":"expected","label":"Young Ones ceremony, NYC Creative Week (expected)","todo":"Last year's ceremony was Mon 11 May."},
+    {"comp":"newblood","date":"2026-10-30","type":"brief","status":"expected","label":"Briefs launch (expected — last year 31 Oct)","todo":"Download the briefs and pick your favourites."},
+    {"comp":"newblood","date":"2027-01-11","type":"open","status":"expected","label":"Entry site opens (January, expected)","todo":"Register yourself and your tutor on dandad.org."},
+    {"comp":"newblood","date":"2027-03-16","time":"2027-03-16T17:00:00Z","type":"deadline","status":"expected","label":"Entry deadline (expected — last year 17 Mar, 5pm GMT)","tz":"5pm GMT (last year)","todo":"Submit anonymously — no names or school on the work."},
+    {"comp":"newblood","date":"2027-05-19","type":"result","status":"expected","label":"Winners announced (May, expected)","todo":"Winners revealed; Pencil levels come at the July ceremony."},
+    {"comp":"newblood","date":"2027-07-01","type":"event","status":"expected","label":"New Blood ceremony + Festival (July, expected)","todo":"Portfolio reviews and the graduate showcase."},
+    {"comp":"andy","date":"2026-12-01","type":"open","status":"confirmed","label":"Entry system opens","todo":"Entries open for the 2027 ANDYs."},
+    {"comp":"andy","date":"2027-03-17","type":"deadline","status":"expected","label":"Student final deadline (expected — matches global final)","todo":"Last year the student final deadline matched the global final (17 Mar)."},
+    {"comp":"andy","date":"2027-04-20","type":"result","status":"expected","label":"Winners announced (April)","todo":"Glenn C. Smith Award + $10k scholarship revealed."},
+    {"comp":"younglions","date":"2027-02-23","type":"deadline","status":"expected","label":"Example: Vietnam Young Lions registration closes","todo":"Your country's dates may differ — check with your Cannes Lions rep."},
+    {"comp":"younglions","date":"2027-06-21","type":"event","status":"confirmed","label":"Cannes Lions 2027 (21–25 Jun) — Young Lions compete","todo":"Festival week in Cannes."},
+    {"comp":"hatchuel","date":"2027-02-01","type":"milestone","status":"expected","label":"Ask your national rep about nominations","todo":"Nomination dates aren't published. Ask early and prepare a two-minute video."},
+    {"comp":"hatchuel","date":"2027-06-21","type":"event","status":"expected","label":"Academy runs at Cannes Lions (21–25 Jun)","todo":"Academy runs during festival week."},
+    {"comp":"futurelions","date":"2027-04-12","type":"deadline","status":"expected","label":"Entry deadline (expected — mid-April in past years)","todo":"Confirm the date when the brief launches."},
+    {"comp":"futurelions","date":"2027-06-22","type":"result","status":"expected","label":"Winners honoured at Cannes (expected)","todo":"In 2025 the winners were announced on Tuesday of festival week."},
+    {"comp":"nsac","date":"2027-04-09","type":"deadline","status":"expected","label":"District competitions (April, expected)","todo":"Plans book and pitch should be locked."},
+    {"comp":"nsac","date":"2027-06-03","type":"event","status":"confirmed","label":"NSAC national finals, ADMERICA, Anaheim (3–6 Jun)","todo":"Eight finalists pitch."},
+    {"comp":"younglotus","date":"2027-03-16","type":"event","status":"expected","label":"Young Lotus Workshop (expected 16–18 Mar)","todo":"Three-day workshop including a 24-hour live brief."},
+    {"comp":"younglotus","date":"2027-03-18","type":"event","status":"confirmed","label":"ADFEST 2027, Pattaya (18–20 Mar)","todo":"30th-anniversary festival."},
+    {"comp":"youngguns","date":"2027-01-27","type":"event","status":"confirmed","label":"Young Guns 24 celebration, NYC","todo":"YG24 winners celebrated (entries closed 24 Sep 2026)."},
+    {"comp":"youngguns","date":"2027-08-26","type":"deadline","status":"expected","label":"YG25 regular deadline (expected)","todo":"Last year's regular (reduced-fee) deadline was 27 Aug."},
+    {"comp":"youngguns","date":"2027-09-23","type":"deadline","status":"expected","label":"YG25 final deadline (expected)","todo":"Last year's final deadline was 24 Sep."},
+    {"comp":"liaisons","date":"2027-04-01","type":"milestone","status":"expected","label":"Ask about a nomination slot","todo":"Nominations come through agencies, networks and ad clubs."},
+    {"comp":"liaisons","date":"2027-09-26","type":"event","status":"expected","label":"Onsite programme, Las Vegas (late Sep, expected)","todo":"Last year: 27 Sep – 1 Oct, during LIA judging."},
+    {"comp":"lionsasia","date":"2027-04-01","type":"open","status":"confirmed","label":"Asia Lions Awards entries open (April)","todo":"Watch for the young-talent competition announcement."},
+    {"comp":"lionsasia","date":"2027-09-15","type":"event","status":"expected","label":"First LIONS Asia, Singapore (September; dates TBC)","todo":"Exact dates not announced yet."},
+    {"comp":"cliomusic","date":"2027-01-05","type":"open","status":"confirmed","label":"Call for entries opens","todo":"Entries open."},
+    {"comp":"cliomusic","date":"2027-03-12","time":"2027-03-12T23:59:00-08:00","type":"milestone","status":"confirmed","label":"1st deadline","tz":"11:59pm PT","todo":"Early deadline."},
+    {"comp":"cliomusic","date":"2027-04-23","time":"2027-04-23T23:59:00-07:00","type":"milestone","status":"confirmed","label":"2nd deadline","tz":"11:59pm PT","todo":"Second deadline."},
+    {"comp":"cliomusic","date":"2027-05-21","time":"2027-05-21T23:59:00-07:00","type":"deadline","status":"confirmed","label":"FINAL deadline","tz":"11:59pm PT","todo":"Final deadline; physical pieces must arrive by today."},
+    {"comp":"cliomusic","date":"2027-09-15","type":"event","status":"expected","label":"Clio Music event (September, date TBC)","todo":"Winners celebrated."},
+    {"comp":"nyf","date":"2027-02-26","type":"milestone","status":"expected","label":"Early-bird deadline (expected — late Feb)","todo":"2025's early-bird deadline was 28 Feb."},
+    {"comp":"nyf","date":"2027-04-22","type":"deadline","status":"expected","label":"Official deadline (expected — late Apr)","todo":"2026's official deadline was 23 Apr (extended to 8 May)."},
+    {"comp":"goldendrum","date":"2027-10-11","type":"event","status":"expected","label":"Golden Drum festival, Portorož (mid-Oct, expected)","todo":"Young Drummers details TBC."}
+  ]
+};
+
+/* ---------- helpers ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const NS = 'http://www.w3.org/2000/svg';
+function h(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  if (attrs) for (const k in attrs) {
+    const v = attrs[k];
+    if (v == null || v === false) continue;
+    if (k === 'class') e.className = v;
+    else if (k === 'text') e.textContent = v;
+    else if (k === 'html') e.innerHTML = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else if (k === 'style') e.style.cssText = v;
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of kids.flat()) if (c != null && c !== false) e.append(c.nodeType ? c : document.createTextNode(String(c)));
+  return e;
+}
+function sv(tag, attrs) {
+  const e = document.createElementNS(NS, tag);
+  if (attrs) for (const k in attrs) e.setAttribute(k, attrs[k]);
+  return e;
+}
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch (_) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (_) {} }
+};
+const reduceMotion = (() => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (_) { return false; } })();
+
+const DAY = 864e5;
+const dn = (y, m, d) => Math.round(Date.UTC(y, m - 1, d) / DAY);
+const ymd = str => str.split('-').map(Number);
+const fromDn = n => {
+  const u = new Date(n * DAY);
+  return { y: u.getUTCFullYear(), m: u.getUTCMonth() + 1, d: u.getUTCDate(), wd: (u.getUTCDay() + 6) % 7 };
+};
+function dpos(ms) {
+  const t = new Date(ms);
+  return dn(t.getFullYear(), t.getMonth() + 1, t.getDate()) + (t.getHours() * 60 + t.getMinutes() + t.getSeconds() / 60) / 1440;
+}
+const isoOfDn = n => { const f = fromDn(n); return `${f.y}-${pad(f.m)}-${pad(f.d)}`; };
+const pad = n => String(n).padStart(2, '0');
+const WD1 = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+const MON_INIT = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
+const MON_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const fmtDay = new Intl.DateTimeFormat(undefined, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+const fmtDayShort = new Intl.DateTimeFormat(undefined, { weekday: 'short', day: 'numeric', month: 'short' });
+const fmtTime = new Intl.DateTimeFormat(undefined, { hour: '2-digit', minute: '2-digit', timeZoneName: 'short' });
+const fmtSim = new Intl.DateTimeFormat(undefined, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+
+function parts(ms) {
+  ms = Math.max(0, ms);
+  return { d: Math.floor(ms / DAY), h: Math.floor(ms % DAY / 36e5), m: Math.floor(ms % 36e5 / 6e4), s: Math.floor(ms % 6e4 / 1e3) };
+}
+const clock = ms => { const p = parts(ms); return `${pad(p.d)}d ${pad(p.h)}:${pad(p.m)}:${pad(p.s)}`; };
+function rel(target, nowMs) {
+  const diff = target - nowMs;
+  if (diff < 0) { const p = parts(-diff); return p.d ? `${p.d}d ago` : p.h ? `${p.h}h ago` : 'just now'; }
+  const p = parts(diff);
+  return p.d ? `in ${p.d}d ${p.h}h` : p.h ? `in ${p.h}h ${p.m}m` : `in ${p.m}m ${p.s}s`;
+}
+
+/* ---------- data prep ---------- */
+const COMPS = DATA.competitions;
+const C = {};
+COMPS.forEach((c, i) => { c.idx = i; C[c.id] = c; });
+const TYPE = { deadline: 'Deadline', milestone: 'Checkpoint', brief: 'Brief out', open: 'Entries open', result: 'Results', event: 'Event' };
+const S0 = dn(2026, 10, 1), S1 = dn(2027, 11, 1);
+const SEASON_MS0 = new Date(2026, 9, 1).getTime();
+const SEASON_MS1 = new Date(2027, 10, 1).getTime();
+
+const EV = DATA.events.map((e, i) => {
+  const [y, m, d] = ymd(e.date), timed = !!e.time;
+  const dl = e.type === 'deadline' || e.type === 'milestone';
+  const target = timed ? Date.parse(e.time) : (dl ? new Date(y, m - 1, d, 23, 59, 59).getTime() : new Date(y, m - 1, d, 9, 0, 0).getTime());
+  const day = timed ? Math.floor(dpos(target)) : dn(y, m, d);
+  return Object.assign({}, e, { i, timed, target, day, c: C[e.comp], exp: e.status === 'expected', place: day + 0.35 });
+});
+const byDay = {};
+EV.forEach(e => (byDay[e.day] = byDay[e.day] || []).push(e));
+Object.values(byDay).forEach(list => list.sort((a, b) => a.target - b.target || a.c.idx - b.c.idx));
+
+const WIN = DATA.windows.map(w => Object.assign({}, w, { s: dn(...ymd(w.start)), e: dn(...ymd(w.end)) + 1, c: C[w.comp] }));
+
+/* ---------- state ---------- */
+let offset = 0, speed = 86400, ff = false, lastFrame = 0, lastDay = null, lastHD = null;
+let hideExpected = false;
+let statuses = {}, notes = [];
+const now = () => Date.now() + offset;
+const visible = e => !(hideExpected && e.exp) && statuses[e.comp] !== 'Skipping';
+function headD(t) { return Math.max(S0, Math.min(S1 - 0.01, dpos(t))); }
+
+function loadLocal() {
+  try { statuses = JSON.parse(store.get('dp:statuses') || '{}'); } catch (_) { statuses = {}; }
+  try { notes = JSON.parse(store.get('dp:notes') || '[]'); } catch (_) { notes = []; }
+}
+function persistStatuses() { store.set('dp:statuses', JSON.stringify(statuses)); }
+function persistNotes() { store.set('dp:notes', JSON.stringify(notes)); }
+
+/* ---------- seed SVG generator ---------- */
+function makeSeedSvg(e, isMulti) {
+  const svg = sv('svg', {
+    class: `seed c-${e.comp}${e.exp ? ' is-exp' : ''}${isMulti ? ' multi' : ''}`,
+    viewBox: '0 0 24 24',
+    'data-ev': e.i
+  });
+  const col = e.c.color;
+  // Optional outer ring for deadlines or expected dates
+  if (e.type === 'deadline') {
+    svg.append(sv('circle', {
+      cx: 12, cy: 12, r: 10.5, fill: 'none', stroke: col, 'stroke-width': 1.7,
+      'stroke-dasharray': e.exp ? '3 2.5' : 'none'
+    }));
+  } else if (e.exp) {
+    svg.append(sv('circle', {
+      cx: 12, cy: 12, r: 10, fill: 'none', stroke: col, 'stroke-width': 1.2, 'stroke-dasharray': '2.5 2.5', opacity: 0.7
+    }));
+  }
+
+  // Sunflower/grain seed teardrop shape
+  if (e.type === 'open' || e.type === 'brief') {
+    // Hollow outlined seed
+    svg.append(sv('path', {
+      d: 'M12 4.5 C15.8 9 17 13 15.5 16.5 C14.5 18.8 9.5 18.8 8.5 16.5 C7 13 8.2 9 12 4.5 Z',
+      fill: '#FFFBFD', stroke: col, 'stroke-width': 2.2
+    }));
+  } else if (e.type === 'result' || e.type === 'event') {
+    // Tilted celebratory seed
+    svg.append(sv('path', {
+      d: 'M12 4.5 C15.8 9 17 13 15.5 16.5 C14.5 18.8 9.5 18.8 8.5 16.5 C7 13 8.2 9 12 4.5 Z',
+      fill: col, transform: 'rotate(24 12 12)'
+    }));
+    svg.append(sv('path', { d: 'M12 8.5 L12 15', stroke: '#FFFBFD', 'stroke-width': 1.3, 'stroke-linecap': 'round', transform: 'rotate(24 12 12)', opacity: 0.85 }));
+  } else if (e.type === 'milestone') {
+    // Small checkpoint seed
+    svg.append(sv('path', {
+      d: 'M12 6.5 C14.8 10 15.5 13 14.5 15.5 C13.8 17.2 10.2 17.2 9.5 15.5 C8.5 13 9.2 10 12 6.5 Z',
+      fill: col
+    }));
+  } else {
+    // Bold deadline seed with highlight stripe
+    svg.append(sv('path', {
+      d: 'M12 4.5 C15.8 9 17 13 15.5 16.5 C14.5 18.8 9.5 18.8 8.5 16.5 C7 13 8.2 9 12 4.5 Z',
+      fill: col
+    }));
+    svg.append(sv('path', { d: 'M11 9.5 C10.4 11.8 10.5 14 11.3 15.6', stroke: '#FFFBFD', 'stroke-width': 1.4, 'stroke-linecap': 'round', fill: 'none', opacity: 0.85 }));
+  }
+  return svg;
+}
+
+/* ---------- build single-scroll 13-month poster ---------- */
+const MONTHS = [];
+const cellMap = {}; // dayNumber -> button element
+const seedEls = []; // { e, el }
+
+function buildPoster() {
+  const mhHost = $('#month-headers');
+  const grid = $('#cal-grid');
+  mhHost.append(h('span')); // corner above weekday column
+
+  for (let k = 0; k < 13; k++) {
+    const y = 2026 + Math.floor((9 + k) / 12);
+    const m = (9 + k) % 12 + 1;
+    const first = dn(y, m, 1);
+    const startWd = fromDn(first).wd; // 0=Mon .. 6=Sun
+    const dim = new Date(y, m, 0).getDate();
+    MONTHS.push({ k, y, m, first, startWd, dim });
+    mhHost.append(h('div', { class: 'mh', title: `${MON_SHORT[m - 1]} ${y}` },
+      MON_INIT[m - 1],
+      h('small', { text: MON_SHORT[m - 1] })
+    ));
+  }
+
+  const TOTAL_ROWS = 37; // Enough for any 31-day month starting on Sunday
+  for (let r = 0; r < TOTAL_ROWS; r++) {
+    const wdIdx = r % 7;
+    const isSun = wdIdx === 6;
+    grid.append(h('div', { class: `wday${isSun ? ' sun' : ''}`, text: WD1[wdIdx] }));
+
+    for (let k = 0; k < 13; k++) {
+      const M = MONTHS[k];
+      const dayOfMonth = r - M.startWd + 1;
+      if (dayOfMonth < 1 || dayOfMonth > M.dim) {
+        grid.append(h('div', { class: 'dcell empty', 'aria-hidden': 'true' }));
+        continue;
+      }
+      const dayNum = M.first + dayOfMonth - 1;
+      const evs = byDay[dayNum] || [];
+      const wins = WIN.filter(w => w.s <= dayNum && dayNum < w.e);
+
+      const btn = h('button', {
+        class: `dcell${isSun ? ' sun' : ''}${evs.length ? ' has-seed' : ''}`,
+        type: 'button',
+        'data-day': dayNum,
+        'aria-label': `${fmtDay.format(new Date(M.y, M.m - 1, dayOfMonth))}${evs.length ? ` (${evs.length} seed${evs.length > 1 ? 's' : ''})` : ''}`,
+        onclick: () => {
+          const vis = evs.filter(visible);
+          if (vis.length === 1) openMouse(vis[0]);
+          else openDay(dayNum);
+        }
+      });
+
+      // Entry window vertical bars
+      if (wins.length) {
+        const wb = h('span', { class: 'win-bars' });
+        wins.forEach(w => {
+          wb.append(h('i', {
+            class: `win-bar c-${w.comp}${w.status === 'expected' ? ' is-exp' : ''}`,
+            'data-comp': w.comp,
+            style: `background:${w.c.color}`
+          }));
+        });
+        btn.append(wb);
+      }
+
+      btn.append(h('span', { class: 'dnum', text: dayOfMonth }));
+
+      // Seeds on important days
+      if (evs.length) {
+        const sc = h('span', { class: 'seeds' });
+        evs.slice(0, 2).forEach(e => {
+          const sEl = makeSeedSvg(e, evs.length > 1);
+          sc.append(sEl);
+          seedEls.push({ e, el: sEl, btn });
+        });
+        if (evs.length > 2) sc.append(h('span', { class: 'seed-more', text: `+${evs.length - 2}` }));
+        btn.append(sc);
+      }
+
+      btn.append(h('span', { class: 'note-pin' }));
+      grid.append(btn);
+      cellMap[dayNum] = btn;
+    }
+  }
+}
+
+/* ---------- pigeon positioning & fly-in on TODAY hover ---------- */
+let todayBtn = null;
+let flyActive = false;
+
+function positionPigeon(dayNum, animateHop) {
+  const sprite = $('#pigeon-sprite');
+  const btn = cellMap[dayNum];
+  if (!btn) { sprite.classList.add('hidden-away'); return; }
+  sprite.classList.remove('hidden-away');
+  const stage = $('#cal-stage');
+  const left = btn.offsetLeft + btn.offsetWidth / 2;
+  const top = btn.offsetTop + btn.offsetHeight / 2;
+  sprite.style.left = `${left}px`;
+  sprite.style.top = `${top}px`;
+
+  if (animateHop && !reduceMotion) {
+    sprite.classList.remove('hopping');
+    void sprite.offsetWidth;
+    sprite.classList.add('hopping');
+  }
+}
+
+function quipForHour(hr) {
+  if (hr < 6) return '“3am thoughts? Go back to sleep, pigeon.”';
+  if (hr < 10) return '“Early bird gets the brief. Deep breaths.”';
+  if (hr < 13) return '“Still plenty of daylight. Don’t panic yet.”';
+  if (hr < 17) return '“Afternoon slump? Peck at one small task.”';
+  if (hr < 20) return '“Golden hour — wrap up & save your files!”';
+  if (hr < 23) return '“I came, I saw, I panicked… still time though.”';
+  return '“Midnight looms. Submit before you turn into a pumpkin.”';
+}
+
+function updateTodayBubble(t) {
+  const d = new Date(t);
+  const hr = d.getHours();
+  const min = d.getMinutes();
+  const pct = Math.round(((hr * 60 + min) / 1440) * 100);
+  $('#tb-quip').textContent = quipForHour(hr);
+  $('#tb-clock').textContent = `Hour ${pad(hr)}:${pad(min)} today`;
+  $('#tb-pct').textContent = `${pct}% of day`;
+  const bar = $('#tb-bar');
+  if (!bar.children.length) {
+    for (let i = 0; i < 24; i++) bar.append(h('span'));
+  }
+  [...bar.children].forEach((el, i) => {
+    el.className = i < hr ? 'on' : i === hr ? 'cur' : '';
+  });
+}
+
+function triggerFlyIn(btn) {
+  if (ff) return;
+  flyActive = true;
+  const rect = btn.getBoundingClientRect();
+  const fly = $('#fly-pigeon');
+  const bub = $('#today-bubble');
+  const sprite = $('#pigeon-sprite');
+
+  updateTodayBubble(now());
+  sprite.style.opacity = '0.18';
+
+  // Position bubble cleanly above today's cell, clamped inside viewport
+  const bx = Math.max(134, Math.min(window.innerWidth - 134, rect.left + rect.width / 2));
+  const by = Math.max(118, rect.top - 12);
+  bub.style.left = `${bx}px`;
+  bub.style.top = `${by}px`;
+
+  // Start pigeon outside the right edge of the page, then swoop to today's cell
+  fly.style.transition = 'none';
+  fly.style.transform = `translate(${window.innerWidth + 40}px, ${Math.max(20, rect.top - 120)}px) scale(1.1) rotate(-14deg)`;
+  fly.classList.add('flying', 'flapping');
+  void fly.offsetWidth;
+
+  fly.style.transition = reduceMotion ? 'none' : 'transform 0.68s cubic-bezier(.16, 1, .3, 1), opacity 0.2s ease';
+  const tx = rect.left + rect.width / 2 - 34;
+  const ty = rect.top + rect.height / 2 - 44;
+  fly.style.transform = `translate(${tx}px, ${ty}px) scale(1) rotate(0deg)`;
+
+  clearTimeout(fly._t);
+  fly._t = setTimeout(() => {
+    if (!flyActive) return;
+    fly.classList.remove('flapping');
+    bub.classList.add('show');
+  }, reduceMotion ? 0 : 420);
+}
+
+function dismissFlyIn() {
+  if (!flyActive) return;
+  flyActive = false;
+  const fly = $('#fly-pigeon');
+  const bub = $('#today-bubble');
+  const sprite = $('#pigeon-sprite');
+  clearTimeout(fly._t);
+  bub.classList.remove('show');
+  fly.classList.remove('flying', 'flapping');
+  sprite.style.opacity = '';
+}
+
+function updateCalendarState(curDayNum, hd) {
+  const prevToday = todayBtn;
+  if (prevToday) {
+    prevToday.classList.remove('today');
+    prevToday.onmouseenter = null;
+    prevToday.onmouseleave = null;
+  }
+
+  Object.keys(cellMap).forEach(k => {
+    const n = +k;
+    const btn = cellMap[k];
+    btn.classList.toggle('past', n < curDayNum);
+  });
+
+  todayBtn = cellMap[curDayNum] || null;
+  if (todayBtn) {
+    todayBtn.classList.add('today');
+    todayBtn.onmouseenter = () => triggerFlyIn(todayBtn);
+    todayBtn.onmouseleave = () => dismissFlyIn();
+  }
+
+  seedEls.forEach(({ e, el }) => {
+    el.classList.toggle('eaten', hd >= e.place);
+  });
+
+  positionPigeon(curDayNum, lastDay !== null && curDayNum !== lastDay);
+}
+
+/* ---------- competition hover highlight (entry windows) ---------- */
+function highlightComp(compId) {
+  document.querySelectorAll('.win-bar.hl').forEach(el => el.classList.remove('hl'));
+  document.querySelectorAll('.dcell.comp-hl').forEach(el => {
+    el.classList.remove('comp-hl');
+    el.style.removeProperty('--hl-color');
+  });
+  if (!compId) return;
+  const col = C[compId] ? C[compId].color : '#8A5FA3';
+  document.querySelectorAll(`.win-bar[data-comp="${compId}"]`).forEach(el => el.classList.add('hl'));
+  EV.filter(e => e.comp === compId && visible(e)).forEach(e => {
+    const btn = cellMap[e.day];
+    if (btn) {
+      btn.classList.add('comp-hl');
+      btn.style.setProperty('--hl-color', col);
+    }
+  });
+}
+
+/* ---------- HUD + Up Next ---------- */
+function buildHours() {
+  const box = $('#hours');
+  for (let i = 0; i < 24; i++) box.append(h('i'));
+}
+function upcoming(t, n) {
+  return EV.filter(e => e.target > t && visible(e)).sort((a, b) => a.target - b.target).slice(0, n);
+}
+function renderUpNext(t) {
+  const ul = $('#upnext');
+  ul.textContent = '';
+  const list = upcoming(t, 7);
+  if (!list.length) { ul.append(h('li', { class: 'empty', text: 'All seeds pecked for this season!' })); return; }
+  list.forEach(e => {
+    const d = new Date(e.target);
+    ul.append(h('li', null, h('button', {
+      type: 'button',
+      onclick: () => openMouse(e),
+      onmouseenter: () => highlightComp(e.comp),
+      onmouseleave: () => highlightComp(null)
+    },
+      h('span', { class: 'when' }, h('b', { text: d.getDate() }), d.toLocaleString(undefined, { month: 'short' })),
+      h('span', null,
+        h('div', { class: 'ev-name', text: e.label }),
+        h('div', { class: 'ev-sub' },
+          h('span', { class: 'dot', style: `background:${e.c.color}` }),
+          h('span', { text: e.c.name.split(/ — | \(/)[0] }),
+          e.exp ? h('span', { class: 'tag', text: 'exp' }) : null,
+          h('span', { class: 'rel', 'data-target': e.target }, rel(e.target, t))
+        )
+      )
+    )));
+  });
+}
+
+function renderHud(t) {
+  const el = t - SEASON_MS0, p = parts(el);
+  $('#elapsed').textContent = `${p.d}d ${pad(p.h)}h`;
+  const pct = Math.max(0, Math.min(100, el / (SEASON_MS1 - SEASON_MS0) * 100));
+  $('#elapsed-sub').textContent = `since 1 Oct 2026 · ${pct.toFixed(1)}% of season`;
+  const hr = new Date(t).getHours();
+  [...$('#hours').children].forEach((x, i) => { x.className = i < hr ? 'on' : i === hr ? 'cur' : ''; });
+
+  const nx = upcoming(t, 1)[0];
+  if (nx) {
+    $('#next-cd').textContent = clock(nx.target - t);
+    const w = $('#next-what'); w.textContent = '';
+    w.append(h('span', { class: 'dot', style: `background:${nx.c.color}` }), h('span', { text: `${nx.c.name} · ${nx.label}` }));
+    $('#next-todo').textContent = nx.todo;
+    $('#next').onclick = () => openMouse(nx);
+  } else {
+    $('#next-cd').textContent = '—';
+    $('#next-what').textContent = 'Season complete';
+    $('#next-todo').textContent = '';
+  }
+
+  const sim = $('#sim');
+  if (Math.abs(offset) > 60e3) { sim.hidden = false; sim.textContent = `Sim · ${fmtSim.format(t)}`; }
+  else sim.hidden = true;
+
+  document.querySelectorAll('[data-target]').forEach(x => { x.textContent = rel(+x.dataset.target, t); });
+  const cd = $('#card [data-cd]');
+  if (cd) {
+    const tg = +cd.dataset.cd;
+    const past = tg <= t;
+    cd.classList.toggle('past', past);
+    cd.textContent = past ? `Passed ${rel(tg, t)}` : clock(tg - t) + ' left';
+  }
+  if (flyActive) updateTodayBubble(t);
+}
+
+/* ---------- ticking & fast-forward ---------- */
+function tick(force) {
+  const t = now();
+  const hd = headD(t);
+  const curDayNum = Math.floor(hd);
+
+  if (force || curDayNum !== lastDay) {
+    updateCalendarState(curDayNum, hd);
+    if (lastHD != null && hd > lastHD) triggers(lastHD, hd);
+    lastDay = curDayNum;
+    lastHD = hd;
+    renderUpNext(t);
+    if (!ff && offset === 0) store.set('dp:lastHead', String(hd));
+  } else if (lastHD != null && hd > lastHD) {
+    triggers(lastHD, hd);
+    lastHD = hd;
+  }
+  renderHud(t);
+}
+
+function triggers(prev, cur) {
+  EV.filter(e => e.place > prev && e.place <= cur && visible(e))
+    .sort((a, b) => a.place - b.place)
+    .forEach(e => {
+      if (ff) toast(e);
+      else queueCard({ kind: 'mouse', e });
+      $('#live').textContent = `The pigeon reached ${e.c.name}: ${e.label}`;
+    });
+}
+
+setInterval(() => { if (!ff) tick(); }, 1000);
+
+function ffLoop(ts) {
+  if (!ff) return;
+  if (!lastFrame) lastFrame = ts;
+  const dt = Math.min(80, ts - lastFrame);
+  lastFrame = ts;
+  offset += dt * speed;
+  if (Date.now() + offset >= SEASON_MS1 - 1000) {
+    offset = SEASON_MS1 - 1000 - Date.now();
+    setFF(false);
+  }
+  tick();
+  if (ff) requestAnimationFrame(ffLoop);
+}
+
+function setFF(on) {
+  ff = on;
+  lastFrame = 0;
+  if (on) dismissFlyIn();
+  $('#btn-ff').setAttribute('aria-pressed', on ? 'true' : 'false');
+  $('#btn-ff').textContent = on ? '❚❚ Pause' : '▶▶ Hop fast';
+  if (on) requestAnimationFrame(ffLoop);
+  else tick(true);
+}
+function setSpeed(v) {
+  speed = v;
+  $('#sp-day').setAttribute('aria-pressed', v === 86400 ? 'true' : 'false');
+  $('#sp-week').setAttribute('aria-pressed', v === 604800 ? 'true' : 'false');
+}
+
+/* ---------- pop-up card & toasts ---------- */
+const queue = [];
+let cardItem = null;
+function queueCard(item) { queue.push(item); if (!cardItem) nextCard(); }
+function nextCard() { const it = queue.shift(); if (!it) { closeCard(true); return; } showCard(it); }
+function closeCard(silent) {
+  const c = $('#card');
+  c.hidden = true;
+  c.textContent = '';
+  cardItem = null;
+  if (!silent && queue.length) nextCard();
+}
+function openMouse(e) { showCard({ kind: 'mouse', e }); }
+function openDay(day) { showCard({ kind: 'day', day }); }
+
+function showCard(item) {
+  cardItem = item;
+  const c = $('#card');
+  c.textContent = '';
+  c.hidden = false;
+  c.append(h('button', { class: 'x', type: 'button', 'aria-label': 'Close', onclick: () => closeCard(false), text: '×' }));
+  if (item.kind === 'mouse') mouseCard(c, item.e);
+  else if (item.kind === 'day') dayCard(c, item.day);
+  else if (item.kind === 'away') awayCard(c, item.list);
+  else if (item.kind === 'intro') introCard(c);
+  renderHud(now());
+  if (queue.length) c.append(h('p', { class: 'empty', text: `${queue.length} more seed${queue.length === 1 ? '' : 's'} waiting — close to see next.` }));
+}
+
+function fmtWhen(e) {
+  const d = new Date(e.target);
+  if (e.timed) return `${fmtDay.format(d)}, ${fmtTime.format(d)}`;
+  return fmtDay.format(d) + ((e.type === 'deadline' || e.type === 'milestone') ? ' (end of day)' : '');
+}
+
+function mouseCard(c, e) {
+  const comp = e.c;
+  c.style.setProperty('--cc', comp.color);
+  c.append(h('div', { class: 'eyebrow' }, h('span', { text: TYPE[e.type] }), h('span', { class: 'tag', text: e.exp ? 'Expected' : 'Confirmed' })));
+  c.append(h('h3', { text: comp.name }));
+  c.append(h('p', { class: 'label', id: 'card-label', text: e.label }));
+  c.append(h('div', { class: 'cd', 'data-cd': e.target }));
+  c.append(h('dl', null,
+    h('dt', { text: 'When' }), h('dd', { text: fmtWhen(e) }),
+    e.tz ? h('dt', { text: 'Organiser' }) : null, e.tz ? h('dd', { text: e.tz }) : null,
+    h('dt', { text: 'Who' }), h('dd', { text: comp.who }),
+    h('dt', { text: 'Team' }), h('dd', { text: comp.team }),
+    h('dt', { text: 'Fee' }), h('dd', { text: comp.fee })
+  ));
+  c.append(h('div', { class: 'todo' }, h('b', { text: 'Pigeon advice · What to do now' }), e.todo));
+  c.append(h('p', { class: 'empty', style: 'margin:0 0 10px', text: comp.prepare }));
+  c.append(h('a', { class: 'golink', href: comp.link, target: '_blank', rel: 'noopener' }, 'Official page ↗'));
+  c.append(h('hr'));
+  c.append(statusSelect(comp.id, 'card-status'));
+  c.append(noteMini(isoOfDn(e.day), comp.id));
+}
+
+function dayCard(c, day) {
+  c.style.setProperty('--cc', '#8A5FA3');
+  const f = fromDn(day), d = new Date(f.y, f.m - 1, f.d);
+  c.append(h('div', { class: 'eyebrow' }, h('span', { text: 'Day' })));
+  c.append(h('p', { class: 'label', id: 'card-label', text: fmtDay.format(d) }));
+  const evs = EV.filter(e => e.day === day && visible(e));
+  c.append(h('div', { class: 'lbl', text: evs.length ? 'Seeds on this day' : 'No seeds on this day' }));
+  if (evs.length) {
+    const ul = h('ul', { class: 'plain' });
+    evs.forEach(e => ul.append(h('li', null, h('button', { type: 'button', onclick: () => openMouse(e) }, h('span', { class: 'dot', style: `background:${e.c.color}` }), `${e.c.name} — ${e.label}`))));
+    c.append(ul);
+  }
+  const open = WIN.filter(w => w.s <= day && day < w.e && statuses[w.comp] !== 'Skipping');
+  if (open.length) {
+    c.append(h('div', { class: 'lbl', style: 'margin-top:10px', text: 'Entry windows open' }));
+    const ul = h('ul', { class: 'plain' });
+    open.forEach(w => ul.append(h('li', null, h('span', { class: 'dot', style: `background:${w.c.color}` }), ` ${w.c.name} · ${w.label}`)));
+    c.append(ul);
+  }
+  const mine = notes.filter(n => n.date === isoOfDn(day));
+  c.append(h('hr'));
+  c.append(h('div', { class: 'lbl', text: mine.length ? 'Your notes' : 'Your notes — none yet' }));
+  if (mine.length) {
+    const ul = h('ul', { class: 'plain' });
+    mine.forEach(n => ul.append(h('li', null, n.comp && C[n.comp] ? h('span', { class: 'tag', text: C[n.comp].name.split(/ — | \(/)[0] }) : null, ' ', n.text)));
+    c.append(ul);
+  }
+  c.append(noteMini(isoOfDn(day), ''));
+}
+
+function awayCard(c, list) {
+  c.style.setProperty('--cc', '#E6A632');
+  c.append(h('div', { class: 'eyebrow' }, h('span', { text: 'While you were away' })));
+  c.append(h('p', { class: 'label', id: 'card-label', text: `The pigeon pecked ${list.length} seed${list.length === 1 ? '' : 's'}` }));
+  const ul = h('ul', { class: 'plain' });
+  list.forEach(e => ul.append(h('li', null, h('button', { type: 'button', onclick: () => openMouse(e) }, h('span', { class: 'dot', style: `background:${e.c.color}` }), `${fmtDayShort.format(e.target)} · ${e.c.name} — ${e.label}`))));
+  c.append(ul);
+}
+
+function introCard(c) {
+  c.style.setProperty('--cc', '#B48EC7');
+  c.append(h('div', { class: 'eyebrow' }, h('span', { text: 'How it works' })));
+  c.append(h('p', { class: 'label', id: 'card-label', text: 'A hopping pigeon for your 2026–27 deadlines' }));
+  c.append(h('p', { style: 'margin:0 0 8px;font-size:13px', text: 'Past days leave soft lavender footprints behind the pigeon. Seeds mark deadlines, briefs, checkpoints, and ceremonies. Hover over today to watch the pigeon swoop in from outside the page to your exact hour.' }));
+  c.append(h('p', { style: 'margin:0;font-size:13px', text: 'Hit “Hop fast” to watch the whole season unfold, or hover any competition in the sidebar to reveal its entry window on the poster.' }));
+}
+
+function toast(e) {
+  const box = $('#toasts');
+  const t = h('div', { class: 'toast', style: `--cc:${e.c.color}`, onclick: () => { setFF(false); openMouse(e); } },
+    h('div', { class: 'lbl', text: `${fmtDayShort.format(e.target)} · ${TYPE[e.type]}` }),
+    h('div', { text: `${e.c.name.split(/ — | \(/)[0]} — ${e.label}` })
+  );
+  box.append(t);
+  while (box.children.length > 4) box.firstChild.remove();
+  setTimeout(() => t.remove(), 3400);
+}
+
+/* ---------- status & diary (localStorage) ---------- */
+const STATUS = ['Not started', 'Researching', 'In progress', 'Submitted', 'Shortlisted', 'Won', 'Skipping'];
+
+function statusSelect(compId, id) {
+  const wrap = h('div', { class: 'field', style: 'margin-bottom:6px' }, h('label', { for: id, text: 'Your status' }));
+  const sel = h('select', { id });
+  STATUS.forEach(v => sel.append(h('option', { value: v, text: v })));
+  sel.value = statuses[compId] || 'Not started';
+  sel.addEventListener('change', () => setStatus(compId, sel.value));
+  wrap.append(sel);
+  return wrap;
+}
+
+function noteMini(date, comp) {
+  const id = 'q' + Math.random().toString(36).slice(2, 8);
+  const box = h('div', { class: 'field', style: 'margin:10px 0 0' }, h('label', { for: id, text: `Add a note for ${fmtDayShort.format(new Date(...ymd(date).map((v, i) => i === 1 ? v - 1 : v)))}` }));
+  const ta = h('textarea', { id, placeholder: 'Write a quick note…' });
+  const btn = h('button', { class: 'pbtn', type: 'button', text: 'Save note', style: 'margin-top:6px;align-self:flex-start' });
+  btn.addEventListener('click', () => {
+    const text = ta.value.trim();
+    if (!text) { ta.focus(); return; }
+    saveNote({ date, comp, text });
+    ta.value = '';
+    btn.textContent = 'Saved!';
+    setTimeout(() => btn.textContent = 'Save note', 1400);
+  });
+  box.append(ta, btn);
+  return box;
+}
+
+function saveNote(n) {
+  const stamp = new Date().toISOString();
+  if (n.id) {
+    notes = notes.map(x => x.id === n.id ? Object.assign({}, x, { date: n.date, comp: n.comp || '', text: n.text.slice(0, 4000), updated: stamp }) : x);
+  } else {
+    notes.push({ id: 'n_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), date: n.date, comp: n.comp || '', text: n.text.slice(0, 4000), created: stamp, updated: stamp });
+  }
+  persistNotes();
+  onNotes();
+}
+
+function deleteNote(id) {
+  notes = notes.filter(x => x.id !== id);
+  persistNotes();
+  onNotes();
+}
+
+function setStatus(comp, val) {
+  statuses = Object.assign({}, statuses, { [comp]: val });
+  persistStatuses();
+  onStatus();
+}
+
+function onNotes() {
+  renderNotes();
+  const counts = {};
+  notes.forEach(n => {
+    const [y, m, d] = ymd(n.date || '1970-01-01');
+    const k = dn(y, m, d);
+    counts[k] = (counts[k] || 0) + 1;
+  });
+  Object.keys(cellMap).forEach(k => {
+    const pin = cellMap[k].querySelector('.note-pin');
+    if (pin) pin.textContent = counts[k] ? '✎' : '';
+  });
+  if (cardItem && cardItem.kind === 'day') {
+    const ta = $('#card textarea');
+    if (!ta || !ta.value.trim()) showCard(cardItem);
+  }
+}
+
+function onStatus() {
+  let css = '';
+  COMPS.forEach(c => { if (statuses[c.id] === 'Skipping') css += `.c-${c.id}{opacity:.14 !important}`; });
+  $('#skipcss').textContent = css;
+  document.querySelectorAll('#complist select').forEach(sel => { sel.value = statuses[sel.dataset.comp] || 'Not started'; });
+  const cs = $('#card-status');
+  if (cs && cardItem && cardItem.kind === 'mouse') cs.value = statuses[cardItem.e.comp] || 'Not started';
+  renderUpNext(now());
+  renderHud(now());
+}
+
+function renderNotes() {
+  const ul = $('#notes');
+  ul.textContent = '';
+  if (!notes.length) {
+    ul.append(h('li', { class: 'empty', style: 'border:0', text: 'No notes yet. Add one above, or click any day on the poster.' }));
+    return;
+  }
+  notes.slice().sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.updated || '').localeCompare(a.updated || '')).forEach(n => {
+    const c = C[n.comp];
+    const actions = h('span', { style: 'margin-left:auto;display:flex;gap:10px' },
+      h('button', { class: 'linkbtn', type: 'button', text: 'Edit', onclick: () => editNote(n) }),
+      h('button', { class: 'linkbtn danger', type: 'button', text: 'Delete', onclick: ev => confirmDelete(ev.currentTarget, n.id) })
+    );
+    ul.append(h('li', null,
+      h('div', { class: 'nh' },
+        h('b', { text: fmtDayShort.format(new Date(...ymd(n.date).map((v, i) => i === 1 ? v - 1 : v))) }),
+        c ? h('span', { class: 'dot', style: `background:${c.color}` }) : null,
+        c ? h('span', { text: c.name.split(/ — | \(/)[0] }) : null,
+        actions
+      ),
+      h('div', { class: 'nt', text: n.text })
+    ));
+  });
+}
+
+function confirmDelete(btn, id) {
+  const span = btn.parentElement;
+  span.textContent = '';
+  span.append(
+    h('span', { text: 'Delete?' }),
+    h('button', { class: 'linkbtn danger', type: 'button', text: 'Yes', onclick: () => deleteNote(id) }),
+    h('button', { class: 'linkbtn', type: 'button', text: 'No', onclick: () => renderNotes() })
+  );
+}
+
+function editNote(n) {
+  $('#nf-id').value = n.id;
+  $('#nf-date').value = n.date;
+  $('#nf-comp').value = n.comp || '';
+  $('#nf-text').value = n.text;
+  $('#nf-save').textContent = 'Update note';
+  $('#nf-cancel').hidden = false;
+  $('#nf-text').focus();
+  $('#diary').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+}
+
+function resetForm() {
+  $('#nf-id').value = '';
+  $('#nf-text').value = '';
+  $('#nf-save').textContent = 'Save note';
+  $('#nf-cancel').hidden = true;
+}
+
+function csvOf(list) {
+  const q = v => { v = v == null ? '' : String(v); return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+  const rows = [['date', 'competition', 'note', 'created_at', 'updated_at']];
+  list.slice().sort((a, b) => (a.date || '').localeCompare(b.date || '') || (a.created || '').localeCompare(b.created || ''))
+    .forEach(n => rows.push([n.date, n.comp && C[n.comp] ? C[n.comp].name : '', n.text, n.created, n.updated]));
+  return rows.map(r => r.map(q).join(',')).join('\r\n') + '\r\n';
+}
+
+function exportCsv() {
+  const csv = csvOf(notes);
+  try {
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = h('a', { href: url, download: 'deadline-pigeon-diary.csv' });
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  } catch (_) {}
+  $('#csvbox').hidden = false;
+  $('#csv-text').value = csv;
+  $('#csv-msg').textContent = notes.length ? 'Downloaded & ready to copy.' : 'Empty template ready.';
+}
+
+/* ---------- side panels ---------- */
+function buildSide() {
+  const sel = $('#nf-comp');
+  sel.append(h('option', { value: '', text: '— None / general —' }));
+  COMPS.forEach(c => sel.append(h('option', { value: c.id, text: c.name })));
+  $('#nf-date').value = isoOfDn(Math.max(S0, Math.min(S1 - 1, Math.floor(dpos(Date.now())))));
+
+  $('#nf').addEventListener('submit', ev => {
+    ev.preventDefault();
+    const text = $('#nf-text').value.trim(), date = $('#nf-date').value;
+    if (!text || !date) return;
+    const id = $('#nf-id').value || null;
+    saveNote({ id, date, comp: $('#nf-comp').value, text });
+    resetForm();
+  });
+  $('#nf-cancel').addEventListener('click', resetForm);
+  $('#csv-btn').addEventListener('click', exportCsv);
+  $('#csv-copy').addEventListener('click', async () => {
+    const ta = $('#csv-text');
+    try { await navigator.clipboard.writeText(ta.value); $('#csv-msg').textContent = 'Copied!'; }
+    catch (_) { ta.focus(); ta.select(); $('#csv-msg').textContent = 'Selected — press Ctrl/⌘+C.'; }
+  });
+
+  const cl = $('#complist');
+  COMPS.forEach(c => {
+    const sEl = h('select', { 'data-comp': c.id, 'aria-label': `Status for ${c.name}` });
+    STATUS.forEach(v => sEl.append(h('option', { value: v, text: v })));
+    sEl.addEventListener('change', () => setStatus(c.id, sEl.value));
+    const li = h('li', {
+      onmouseenter: () => highlightComp(c.id),
+      onmouseleave: () => highlightComp(null)
+    },
+      h('span', { class: 'dot', style: `background:${c.color};margin-top:4px` }),
+      h('div', { class: 'nm' }, h('a', { href: c.link, target: '_blank', rel: 'noopener' }, c.name, ' ↗')),
+      h('div', { class: 'meta', text: `${c.org} · ${c.who}` }),
+      sEl
+    );
+    cl.append(li);
+  });
+
+  // Legend
+  const lg = $('#legend');
+  const iconWrap = (...els) => { const v = sv('svg', { viewBox: '0 0 24 24' }); els.forEach(x => v.append(x)); return v; };
+  const items = [
+    [iconWrap(sv('rect', { x: 2, y: 2, width: 20, height: 20, rx: 5, fill: 'rgba(180,142,199,0.28)' }), sv('path', { d: 'M12 17V7M12 11L8 8M12 11L16 8', stroke: '#8A5FA3', 'stroke-width': 1.8, 'stroke-linecap': 'round', fill: 'none' })), 'Past day: soft lavender tint + pigeon footprints'],
+    [iconWrap(sv('circle', { cx: 12, cy: 12, r: 10, fill: 'none', stroke: '#585F7D', 'stroke-width': 1.6 }), sv('path', { d: 'M12 5 C15.5 9 16.5 13 15 16 C14 18 10 18 9 16 C7.5 13 8.5 9 12 5 Z', fill: '#585F7D' })), 'Deadline seed (ringed)'],
+    [iconWrap(sv('path', { d: 'M12 5 C15.5 9 16.5 13 15 16 C14 18 10 18 9 16 C7.5 13 8.5 9 12 5 Z', fill: '#FFFBFD', stroke: '#4E8561', 'stroke-width': 2.2 })), 'Brief out / entries open'],
+    [iconWrap(sv('path', { d: 'M12 7 C14.5 10 15 13 14 15.5 C13.3 17 10.7 17 10 15.5 C9 13 9.5 10 12 7 Z', fill: '#D4932A' })), 'Checkpoint (fee change, refund cut-off)'],
+    [iconWrap(sv('path', { d: 'M12 5 C15.5 9 16.5 13 15 16 C14 18 10 18 9 16 C7.5 13 8.5 9 12 5 Z', fill: '#8A5FA3', transform: 'rotate(24 12 12)' })), 'Results, ceremony or festival'],
+    [iconWrap(sv('circle', { cx: 12, cy: 12, r: 9.5, fill: 'none', stroke: '#585F7D', 'stroke-width': 1.6, 'stroke-dasharray': '3 2.5' })), 'Dashed ring = expected date (confirm on site)'],
+    [iconWrap(sv('rect', { x: 9, y: 3, width: 6, height: 18, rx: 3, fill: '#B48EC7', opacity: 0.7 })), 'Entry window (toggle on or hover a competition)']
+  ];
+  items.forEach(([ic, txt]) => lg.append(ic, h('span', { text: txt })));
+}
+
+/* ---------- controls ---------- */
+function bindControls() {
+  $('#btn-ff').addEventListener('click', () => setFF(!ff));
+  $('#sp-day').addEventListener('click', () => setSpeed(86400));
+  $('#sp-week').addEventListener('click', () => setSpeed(604800));
+  $('#btn-now').addEventListener('click', () => {
+    setFF(false);
+    offset = 0;
+    lastDay = null;
+    lastHD = null;
+    tick(true);
+  });
+  $('#tg-win').addEventListener('click', ev => {
+    const on = document.body.classList.toggle('show-windows');
+    ev.currentTarget.setAttribute('aria-pressed', on ? 'true' : 'false');
+    store.set('dp:win', on ? '1' : '0');
+  });
+  $('#tg-exp').addEventListener('click', ev => {
+    hideExpected = !hideExpected;
+    document.body.classList.toggle('no-expected', hideExpected);
+    ev.currentTarget.setAttribute('aria-pressed', hideExpected ? 'false' : 'true');
+    tick(true);
+  });
+  $('#go-diary').addEventListener('click', () => {
+    $('#diary').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    setTimeout(() => $('#nf-text').focus({ preventScroll: true }), 350);
+  });
+  document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && cardItem) closeCard(false); });
+  window.addEventListener('resize', () => { if (lastDay != null) positionPigeon(lastDay, false); });
+
+  if (store.get('dp:win') === '1') {
+    document.body.classList.add('show-windows');
+    $('#tg-win').setAttribute('aria-pressed', 'true');
+  }
+}
+
+/* ---------- boot ---------- */
+document.head.append(h('style', { id: 'skipcss' }));
+loadLocal();
+buildHours();
+buildPoster();
+buildSide();
+bindControls();
+onStatus();
+onNotes();
+
+const prev = parseFloat(store.get('dp:lastHead'));
+tick(true);
+const cur = headD(now());
+if (!isNaN(prev) && prev < cur) {
+  const missed = EV.filter(e => e.place > prev && e.place <= cur && visible(e)).sort((a, b) => a.place - b.place);
+  if (missed.length) queueCard({ kind: 'away', list: missed });
+} else if (isNaN(prev)) {
+  queueCard({ kind: 'intro' });
+}
+store.set('dp:lastHead', String(cur));
+
+})();
+</script>
+</body>
+</html>
